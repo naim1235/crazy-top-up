@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login / Register — Crazy Top Up</title>
+<style>
+:root{--blue:#315fe0;--navy:#07365a;--bg:#f3f7ff;--line:#dce4f1}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#edf3ff,#f8faff);color:#17233b;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+header{background:#fff;padding:15px 18px;box-shadow:0 2px 12px #17233b12}
+.brand{font-size:23px;font-weight:950;color:#073da9}.brand span{color:#ed2861}.sub{font-size:10px;color:#68758a;font-weight:700}
+.wrap{max-width:440px;margin:28px auto;padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #193d8c12}
+h1{font-size:24px;margin:0 0 5px;color:#193d8c}.hint{font-size:13px;color:#68758a;margin:0 0 18px}
+.tabs{display:flex;gap:8px;background:#edf2ff;padding:5px;border-radius:11px;margin:16px 0}
+.tabs button{flex:1;border:0;border-radius:8px;padding:10px;background:transparent;color:#35518e;font-weight:800}
+.tabs button.active{background:#315fe0;color:#fff}
+label{display:block;margin:13px 0 5px;font-weight:700;font-size:14px}
+input{width:100%;padding:12px;border:1px solid #b9c9e1;border-radius:10px;font:inherit;background:#fff}
+input:focus{outline:2px solid #315fe055;border-color:#315fe0}
+.primary{width:100%;margin-top:18px;background:#315fe0;color:#fff;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:850;cursor:pointer}
+.link{display:block;text-align:center;margin-top:14px;color:#315fe0;font-weight:750;text-decoration:none;font-size:14px}
+.msg{margin-top:14px;font-size:13px;line-height:1.5;color:#2450a8;overflow-wrap:anywhere}
+.hidden{display:none}
+.back{display:block;text-align:center;margin:16px;color:#315fe0;text-decoration:none;font-weight:750}
+.note{font-size:12px;color:#78849a;line-height:1.5;margin-top:15px}
+</style>
+</head>
+<body>
+<header><div class="brand">💎 CRAZY<span>TOP UP</span></div><div class="sub">FREE FIRE BANGLADESH</div></header>
+<main class="wrap">
+<section class="card">
+<h1>Welcome!</h1>
+<p class="hint">আপনার Crazy Top Up অ্যাকাউন্টে প্রবেশ করুন</p>
+<div class="tabs">
+<button id="loginTab" class="active" type="button" onclick="showMode('login')">Login</button>
+<button id="registerTab" type="button" onclick="showMode('register')">Registration</button>
+</div>
+<form id="loginForm">
+<label for="loginEmail">Email</label>
+<input id="loginEmail" type="email" autocomplete="email" placeholder="আপনার Email লিখুন" required>
+<label for="loginPassword">Password</label>
+<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password লিখুন" required>
+<button class="primary" id="loginBtn" type="submit">Login</button>
+<a class="link" href="#" id="forgotLink">Forgot Password?</a>
+</form>
+<form id="registerForm" class="hidden">
+<label for="regName">Name</label>
+<input id="regName" type="text" autocomplete="name" placeholder="আপনার নাম লিখুন" required maxlength="60">
+<label for="regEmail">Email</label>
+<input id="regEmail" type="email" autocomplete="email" placeholder="আপনার Email লিখুন" required>
+<label for="regPassword">Password</label>
+<input id="regPassword" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর" minlength="6" required>
+<label for="confirmPassword">Confirm Password</label>
+<input id="confirmPassword" type="password" autocomplete="new-password" placeholder="আবার Password লিখুন" minlength="6" required>
+<button class="primary" id="registerBtn" type="submit">Create Account</button>
+</form>
+<div id="message" class="msg" role="status" aria-live="polite"></div>
+<p class="note">এখন Email দিয়ে অ্যাকাউন্ট তৈরি হবে। Registration-এর পর Email Verification Link পাঠানো হবে। Mobile OTP পরে যোগ করা যাবে।</p>
+</section>
+<a class="back" href="./index.html">← Home Page-এ ফিরে যান</a>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  sendEmailVerification, sendPasswordResetEmail, updateProfile, signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBJ-_QXE-btBA90rgbsena9DsFhus9IOYQ",
+  authDomain: "crazy-top-up-d7dbd.firebaseapp.com",
+  projectId: "crazy-top-up-d7dbd",
+  storageBucket: "crazy-top-up-d7dbd.firebasestorage.app",
+  messagingSenderId: "482075719482",
+  appId: "1:482075719482:web:4bd7126018a7f669368203"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const message = document.getElementById('message');
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+
+function say(text, isError=false) {
+  message.textContent = text;
+  message.style.color = isError ? '#c62828' : '#2450a8';
+}
+function showMode(mode) {
+  const isLogin = mode === 'login';
+  loginForm.classList.toggle('hidden', !isLogin);
+  registerForm.classList.toggle('hidden', isLogin);
+  document.getElementById('loginTab').classList.toggle('active', isLogin);
+  document.getElementById('registerTab').classList.toggle('active', !isLogin);
+  say('');
+}
+window.showMode = showMode;
+
+registerForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const confirm = document.getElementById('confirmPassword').value;
+  const btn = document.getElementById('registerBtn');
+  if (password !== confirm) return say('দুটি Password মিলছে না।', true);
+  if (password.length < 6) return say('Password কমপক্ষে ৬ অক্ষরের হতে হবে।', true);
+  btn.disabled = true; btn.textContent = 'অ্যাকাউন্ট তৈরি হচ্ছে…';
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(result.user, { displayName: name });
+    await sendEmailVerification(result.user);
+    await signOut(auth);
+    registerForm.reset();
+    say('অ্যাকাউন্ট তৈরি হয়েছে। আপনার Email inbox-এ পাঠানো Verification Link খুলে Email যাচাই করুন। তারপর Login করুন।');
+    showMode('login');
+    say('অ্যাকাউন্ট তৈরি হয়েছে। Email-এ পাঠানো Verification Link খুলে যাচাই করুন, তারপর Login করুন।');
+  } catch (error) {
+    const messages = {
+      'auth/email-already-in-use':'এই Email দিয়ে আগে থেকেই অ্যাকাউন্ট আছে।',
+      'auth/invalid-email':'সঠিক Email লিখুন।',
+      'auth/weak-password':'আরও শক্তিশালী Password দিন।',
+      'auth/operation-not-allowed':'Firebase Authentication-এ Email/Password চালু করুন।'
+    };
+    say(messages[error.code] || ('অ্যাকাউন্ট তৈরি হয়নি: ' + error.message), true);
+  } finally { btn.disabled = false; btn.textContent = 'Create Account'; }
+});
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = 'Login হচ্ছে…';
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    if (!result.user.emailVerified) {
+      await sendEmailVerification(result.user);
+      await signOut(auth);
+      return say('আপনার Email এখনো Verify হয়নি। Email inbox-এর Verification Link খুলুন। নতুন Link পাঠানো হয়েছে।', true);
+    }
+    say('Login সফল হয়েছে।');
+    // Wallet/profile dashboard will be connected in the next step.
+  } catch (error) {
+    const messages = {
+      'auth/invalid-credential':'Email অথবা Password সঠিক নয়।',
+      'auth/user-not-found':'এই Email দিয়ে অ্যাকাউন্ট পাওয়া যায়নি।',
+      'auth/wrong-password':'Password সঠিক নয়।',
+      'auth/invalid-email':'সঠিক Email লিখুন।',
+      'auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।'
+    };
+    say(messages[error.code] || ('Login হয়নি: ' + error.message), true);
+  } finally { btn.disabled = false; btn.textContent = 'Login'; }
+});
+
+document.getElementById('forgotLink').addEventListener('click', async (event) => {
+  event.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  if (!email) return say('প্রথমে Email ঘরে আপনার Email লিখুন, তারপর Forgot Password চাপুন।', true);
+  try {
+    await sendPasswordResetEmail(auth, email);
+    say('Password Reset Link আপনার Email-এ পাঠানো হয়েছে। Inbox ও Spam folder দেখুন।');
+  } catch (error) {
+    say('Reset Link পাঠানো যায়নি: ' + error.message, true);
+  }
+});
+</script>
+</body>
+</html>
