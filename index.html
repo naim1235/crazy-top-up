@@ -1,12 +1,274 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crazy Top Up</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crazy Top Up</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #090d1b;
+  color: white;
+}
+
+header {
+  padding: 20px;
+  background: #11182d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #29345b;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #00eaff;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 12px;
+  font-size: 13px;
+}
+
+.hero {
+  padding: 55px 20px;
+  text-align: center;
+  background: linear-gradient(135deg,#101b43,#35145d);
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.hero h1 span {
+  color: #00eaff;
+}
+
+.hero p {
+  color: #c5cce5;
+  margin-bottom: 25px;
+}
+
+.btn {
+  background: #00d9ff;
+  color: #07101f;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 25px 15px;
+}
+
+.heading {
+  text-align: center;
+  margin: 20px 0;
+  color: #00eaff;
+  font-size: 25px;
+}
+
+.packages {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+}
+
+.package {
+  background: #151e35;
+  padding: 20px 10px;
+  border: 1px solid #293b65;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.package h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.package p {
+  color: #00eaff;
+  margin-bottom: 15px;
+}
+
+.package button {
+  background: #00d9ff;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order {
+  background: #151e35;
+  padding: 22px;
+  border-radius: 12px;
+  margin-top: 30px;
+  border: 1px solid #293b65;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border-radius: 7px;
+  border: 1px solid #39486d;
+  background: #0b1328;
+  color: white;
+}
+
+.order button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  background: #11182d;
+  padding: 25px;
+  color: #aeb8d2;
+  margin-top: 35px;
+}
+
+@media(min-width:600px) {
+  .packages {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+</style>
 </head>
+
 <body>
-  <h1>Welcome to Crazy Top Up</h1>
-  <p>Free Fire Diamond Top Up</p>
+
+<header>
+  <div class="logo">🔥 CRAZY TOP UP</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#packages">Packages</a>
+    <a href="#order">Order</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Welcome To <span>Crazy Top Up</span></h1>
+  <p>আপনার পছন্দের Free Fire Diamond Top Up করুন।</p>
+  <a href="#packages" class="btn">Buy Diamonds</a>
+</section>
+
+<div class="container" id="packages">
+
+  <h2 class="heading">💎 Diamond Packages</h2>
+
+  <div class="packages">
+
+    <div class="package">
+      <h3>25 Diamonds</h3>
+      <p>মূল্য: যোগাযোগ করুন</p>
+      <button onclick="choose('25 Diamonds')">Select</button>
+    </div>
+
+    <div class="package">
+      <h3>50 Diamonds</h3>
+      <p>মূল্য: যোগাযোগ করুন</p>
+      <button onclick="choose('50 Diamonds')">Select</button>
+    </div>
+
+    <div class="package">
+      <h3>115 Diamonds</h3>
+      <p>মূল্য: যোগাযোগ করুন</p>
+      <button onclick="choose('115 Diamonds')">Select</button>
+    </div>
+
+    <div class="package">
+      <h3>240 Diamonds</h3>
+      <p>মূল্য: যোগাযোগ করুন</p>
+      <button onclick="choose('240 Diamonds')">Select</button>
+    </div>
+
+    <div class="package">
+      <h3>355 Diamonds</h3>
+      <p>মূল্য: যোগাযোগ করুন</p>
+      <button onclick="choose('355 Diamonds')">Select</button>
+    </div>
+
+    <div class="package">
+      <h3>610 Diamonds</h3>
+      <p>মূল্য: যোগাযোগ করুন</p>
+      <button onclick="choose('610 Diamonds')">Select</button>
+    </div>
+
+  </div>
+
+  <div class="order" id="order">
+    <h2 class="heading">🛒 Place Your Order</h2>
+
+    <form onsubmit="placeOrder(event)">
+      <input
+        type="text"
+        id="player"
+        placeholder="Free Fire Player ID"
+        required>
+
+      <select id="package" required>
+        <option value="">Select Diamond Package</option>
+        <option>25 Diamonds</option>
+        <option>50 Diamonds</option>
+        <option>115 Diamonds</option>
+        <option>240 Diamonds</option>
+        <option>355 Diamonds</option>
+        <option>610 Diamonds</option>
+      </select>
+
+      <button class="btn" type="submit">
+        Order Now
+      </button>
+    </form>
+    <p style="color:#aeb8d2;font-size:12px;margin-top:12px;">
+      অর্ডার ও পেমেন্ট যাচাইয়ের জন্য আমাদের সাথে যোগাযোগ করুন।
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <h3>🔥 Crazy Top Up</h3>
+  <p>Thank you for visiting our website!</p>
+  <p>© 2026 Crazy Top Up. All Rights Reserved.</p>
+</footer>
+
+<script>
+function choose(name) {
+  document.getElementById("package").value = name;
+  document.getElementById("order").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function placeOrder(event) {
+  event.preventDefault();
+
+  alert("আপনার অর্ডার ফর্ম প্রস্তুত! অর্ডার গ্রহণের জন্য Firebase ও Backend সংযোগ করতে হবে।");
+}
+</script>
+
 </body>
 </html>
