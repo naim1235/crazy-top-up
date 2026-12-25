@@ -1,0 +1,31 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crazy Top Up Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7ff;color:#17233b;font-family:system-ui,"Noto Sans Bengali",sans-serif}main{max-width:900px;margin:24px auto;padding:16px}.card{background:#fff;border:1px solid #dce4f1;border-radius:14px;padding:18px;margin:12px 0}h1{color:#173f9d}label{display:block;margin:12px 0 5px;font-weight:650}input{width:100%;padding:12px;border:1px solid #b9c9e1;border-radius:9px;font:inherit}button{padding:10px 14px;border:0;border-radius:9px;background:#315fe0;color:#fff;font-weight:750;cursor:pointer}.secondary{background:#eaf0ff;color:#2349a8}.hidden{display:none}.order{border-top:1px solid #e7edf6;padding:14px 0}.row{display:flex;gap:8px;flex-wrap:wrap}.muted{color:#64748b;font-size:13px}#message{white-space:pre-wrap;color:#b42318}.status{font-weight:800;color:#b36a00}
+</style></head><body><main><h1>Crazy Top Up — Admin Panel</h1><p class="muted">শুধু অনুমোদিত Admin অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+<section id="login" class="card"><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Login</button></section>
+<section id="dashboard" class="hidden"><div class="card row"><strong>অর্ডার তালিকা</strong><button class="secondary" id="refresh">Refresh</button><button class="secondary" id="logout">Logout</button></div><div id="orders" class="card">অর্ডার লোড হচ্ছে…</div></section><p id="message"></p></main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,getDocs,query,orderBy,doc,updateDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBJ-_QXE-btBA90rgbsena9DsFhus9IOYQ",authDomain:"crazy-top-up-d7dbd.firebaseapp.com",projectId:"crazy-top-up-d7dbd",storageBucket:"crazy-top-up-d7dbd.firebasestorage.app",messagingSenderId:"482075719482",appId:"1:482075719482:web:4bd7126018a7f669368203"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+function error(e){$("message").textContent=e?.message||String(e)}
+$("loginBtn").onclick=async()=>{ $("message").textContent="";$("loginBtn").disabled=true;try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){error(e)}finally{$("loginBtn").disabled=false}};
+$("logout").onclick=()=>signOut(auth);$("refresh").onclick=loadOrders;
+onAuthStateChanged(auth,user=>{$("login").classList.toggle("hidden",!!user);$("dashboard").classList.toggle("hidden",!user);if(user)loadOrders()});
+async function loadOrders(){
+ $("orders").textContent="অর্ডার লোড হচ্ছে…";$("message").textContent="";
+ try{const snap=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc")));
+ if(snap.empty){$("orders").textContent="এখনো কোনো অর্ডার নেই।";return}
+ $("orders").innerHTML="";
+ snap.forEach(s=>{const d=s.data(),el=document.createElement("article");el.className="order";
+ const title=document.createElement("strong");title.textContent=d.packageName||"Package";
+ const details=document.createElement("p");details.textContent=`UID: ${d.playerUid||"-"} | ৳${d.amount??"-"} | ${d.paymentMethod||"-"} | TrxID: ${d.transactionId||"-"}`;
+ const status=document.createElement("p");status.className="status";status.textContent="Status: "+(d.status||"pending");
+ const row=document.createElement("div");row.className="row";
+ for(const [label,value] of [["Confirm","confirmed"],["Reject","rejected"]]){const b=document.createElement("button");b.textContent=label;if(label==="Reject")b.className="secondary";b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"orders",s.id),{status:value});await loadOrders()}catch(e){error(e)}};row.appendChild(b)}
+ el.append(title,details,status,row);$("orders").appendChild(el)});
+ }catch(e){$("orders").textContent="অর্ডার দেখা যাচ্ছে না। Firestore Rules-এ Admin UID ঠিক আছে কি না দেখুন।";error(e)}
+}
+</script></body></html>

@@ -1,274 +1,107 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crazy Top Up</title>
-
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #090d1b;
-  color: white;
-}
-
-header {
-  padding: 20px;
-  background: #11182d;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #29345b;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #00eaff;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 12px;
-  font-size: 13px;
-}
-
-.hero {
-  padding: 55px 20px;
-  text-align: center;
-  background: linear-gradient(135deg,#101b43,#35145d);
-}
-
-.hero h1 {
-  font-size: 34px;
-  margin-bottom: 15px;
-}
-
-.hero h1 span {
-  color: #00eaff;
-}
-
-.hero p {
-  color: #c5cce5;
-  margin-bottom: 25px;
-}
-
-.btn {
-  background: #00d9ff;
-  color: #07101f;
-  padding: 13px 25px;
-  border: none;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.container {
-  max-width: 900px;
-  margin: auto;
-  padding: 25px 15px;
-}
-
-.heading {
-  text-align: center;
-  margin: 20px 0;
-  color: #00eaff;
-  font-size: 25px;
-}
-
-.packages {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 13px;
-}
-
-.package {
-  background: #151e35;
-  padding: 20px 10px;
-  border: 1px solid #293b65;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.package h3 {
-  font-size: 19px;
-  margin-bottom: 10px;
-}
-
-.package p {
-  color: #00eaff;
-  margin-bottom: 15px;
-}
-
-.package button {
-  background: #00d9ff;
-  border: none;
-  padding: 9px 15px;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.order {
-  background: #151e35;
-  padding: 22px;
-  border-radius: 12px;
-  margin-top: 30px;
-  border: 1px solid #293b65;
-}
-
-input, select {
-  width: 100%;
-  padding: 14px;
-  margin: 10px 0;
-  border-radius: 7px;
-  border: 1px solid #39486d;
-  background: #0b1328;
-  color: white;
-}
-
-.order button {
-  width: 100%;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  background: #11182d;
-  padding: 25px;
-  color: #aeb8d2;
-  margin-top: 35px;
-}
-
-@media(min-width:600px) {
-  .packages {
-    grid-template-columns: repeat(3,1fr);
-  }
-}
-</style>
-</head>
-
+:root{--blue:#315fe0;--navy:#07365a;--bg:#f3f7ff;--line:#dce4f1;--purple:#7625df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#17233b;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:#fff;position:sticky;top:0;z-index:5;padding:15px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #17233b12}
+.brand{font-size:24px;font-weight:950;color:#073da9}.brand span{color:#ed2861}.sub{font-size:10px;color:#68758a;font-weight:600}
+button{font:inherit;cursor:pointer}.login,.primary{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:800}
+.wrap{max-width:850px;margin:auto;padding:16px}.hero{background:linear-gradient(110deg,#1746bc,#4776ed);border-radius:16px;color:white;padding:22px 18px;margin:4px 0 18px}.hero h1{font-size:25px;margin:0 0 5px}.hero p{margin:0;font-size:14px}
+.quick{display:flex;gap:10px;margin:14px 0 26px}.quick button{flex:1;background:#426be0;color:#fff;border:0;border-radius:11px;padding:13px 8px;text-align:left;font-weight:750}.quick small{display:block;font-weight:400;opacity:.85}
+.heading{font-size:22px;font-weight:900;margin:24px 0 14px;color:#193d8c}.heading:before{content:"";display:inline-block;width:6px;height:30px;border-radius:5px;background:#4776ed;margin-right:12px;vertical-align:middle}
+.gaming-zone{position:relative;isolation:isolate;overflow:hidden;padding:18px 13px 20px;border-radius:20px;background:radial-gradient(ellipse at 15% 15%,#283c9a 0,transparent 42%),radial-gradient(ellipse at 90% 80%,#6422a8 0,transparent 42%),linear-gradient(135deg,#070d27,#101b45 52%,#170b35);border:1px solid #394e9b;box-shadow:0 12px 28px #07102c30}.gaming-zone:before,.gaming-zone:after{content:"";position:absolute;z-index:-1;border:1px solid #8e7dff35;border-radius:50%;width:230px;height:230px;transform:rotate(-25deg);pointer-events:none}.gaming-zone:before{top:-145px;right:-60px;box-shadow:0 0 0 18px #8e7dff08,0 0 0 38px #8e7dff06}.gaming-zone:after{bottom:-175px;left:-80px;box-shadow:0 0 0 18px #ff42d208,0 0 0 38px #ff42d206}.gaming-zone .heading{color:#fff;margin:2px 0 15px;text-shadow:0 0 14px #6f82ff}.gaming-zone .heading:before{background:linear-gradient(#4ce7ff,#a35cff);box-shadow:0 0 12px #53baff}.gaming-zone .categories{position:relative;z-index:1}.categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cat{padding:0;border:1px solid #cbd8eb;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 4px 0 #dce5f5;color:#24334c;text-align:center}.art{height:120px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#3188e9,#062b50 72%);color:white;font-size:47px;text-shadow:0 3px 6px #0008}.art.purple{background:radial-gradient(circle,#9b53ff,#25105d 75%)}.art.gold{background:radial-gradient(circle,#ffca42,#583000 75%)}.art.teal{background:radial-gradient(circle,#20c7e9,#05354d 75%)}.catname{padding:12px 6px 14px;font-weight:750;min-height:57px}.cat:active{transform:scale(.98)}.recent{margin-top:35px;background:white;border:1px solid var(--line);border-radius:18px;padding:18px}.recent h2{margin:0 0 7px}.green{color:#00a95c;font-weight:800}.order{border-top:1px solid #edf0f5;padding:14px 0;font-size:14px}.panel{background:white;border:1px solid var(--line);border-radius:15px;margin:14px 0;padding:16px}.panel h2{margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 8%,#34236b 0,transparent 38%),linear-gradient(145deg,#071a38,#102c55 58%,#211044);border:1px solid #526db5;border-radius:14px;padding:15px 10px;text-align:center;color:#f5f7ff;font-weight:850;box-shadow:inset 0 0 18px #5d66ff20,0 5px 12px #08163420;text-shadow:0 1px 3px #0008}.product:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#9ad8ff12 48%,transparent 75%)}.product.selected{border:2px solid #ffe45c;box-shadow:0 0 0 2px #8a5bff55,0 0 18px #7d59ff80}.price{display:block;color:#ffe45c;margin-top:5px;font-size:18px;text-shadow:0 0 8px #ffc83d55}.offer{display:inline-block;background:linear-gradient(90deg,#fff08a,#ffc94b);color:#513700;font-size:10px;padding:3px 7px;border-radius:6px;margin-bottom:7px;text-shadow:none;box-shadow:0 2px 8px #ffdf6533}
+label{display:block;margin:12px 0 5px;font-weight:650}input,select{width:100%;padding:12px;border:1px solid #b9c9e1;border-radius:10px;font:inherit;background:white}.primary{width:100%;margin-top:14px}.back{background:#eaf0ff;color:#2349a8;border:0;border-radius:9px;padding:9px 13px;font-weight:800;margin-bottom:12px}.note{font-size:12px;color:#69758a;line-height:1.5}.hidden{display:none}footer{text-align:center;color:#7c8798;padding:24px;font-size:12px}
+@media(min-width:600px){.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.art{height:155px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
 <body>
-
-<header>
-  <div class="logo">🔥 CRAZY TOP UP</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#packages">Packages</a>
-    <a href="#order">Order</a>
-  </nav>
-</header>
-
-<section class="hero" id="home">
-  <h1>Welcome To <span>Crazy Top Up</span></h1>
-  <p>আপনার পছন্দের Free Fire Diamond Top Up করুন।</p>
-  <a href="#packages" class="btn">Buy Diamonds</a>
+<header><div><div class="brand">💎 CRAZY<span>TOP UP</span></div><div class="sub">FREE FIRE BANGLADESH</div></div><button class="login" onclick="location.href='crazy_top_up_login.html'">Login</button></header>
+<main class="wrap">
+<section id="home">
+<div class="hero"><h1>FREE FIRE TOP UP</h1><p>আপনার পছন্দের প্যাকেজ বেছে নিয়ে অর্ডার করুন</p></div>
+<div class="quick"><button onclick="alert('Support contact details Admin পরে যোগ করবেন।')">✈ SUPPORT<small>Telegram</small></button><button onclick="alert('Group link Admin পরে যোগ করবেন।')">👥 GROUP<small>Join Group</small></button></div>
+<section class="gaming-zone">
+<div class="heading">FF TOPUP</div>
+<div class="categories">
+<button class="cat" onclick="openCategory('Diamond')"><div class="art">💎</div><div class="catname">UID TopUp (BD)</div></button>
+<button class="cat" onclick="openCategory('Weekly / Monthly')"><div class="art purple">👑💎</div><div class="catname">Weekly/Monthly Offer</div></button>
+<button class="cat" onclick="openCategory('Weekly Lite')"><div class="art teal">🎁💎</div><div class="catname">Weekly Lite (BD Server)</div></button>
+<button class="cat" onclick="openCategory('Level Up Pass')"><div class="art gold">🎟️💎</div><div class="catname">Level Up Pass</div></button>
+<button class="cat" onclick="openCategory('FF Likes')"><div class="art purple">👍🔥</div><div class="catname">FF Likes</div></button>
+<button class="cat" onclick="openCategory('Indonesia Server')"><div class="art">🌏💎</div><div class="catname">Indonesia Server (UID)</div></button>
+</div>
+</section>
+<section class="recent"><h2>Recent Orders</h2><div class="green">● Order Status</div><p class="note">অর্ডার জমা দিলে Admin Panel-এ যাবে। পেমেন্ট যাচাই করে Admin অর্ডার নিশ্চিত করবেন।</p><div class="order">সাম্প্রতিক অর্ডার দেখতে Firebase সংযোগ প্রয়োজন।</div></section>
+</section>
+<section id="shop" class="panel hidden">
+<button class="back" onclick="goHome()">← Home</button><h2 id="shopTitle">Select Recharge</h2>
+<div id="items" class="grid"></div>
+<label>Free Fire Player UID</label><input id="uid" inputmode="numeric" placeholder="আপনার Player UID লিখুন">
+<label>পেমেন্ট পদ্ধতি</label><select id="payment" onchange="showPaymentInfo()"><option value="bKash">bKash (Personal)</option><option value="Nagad">Nagad (Personal)</option><option value="Upay">Upay (Personal)</option></select>
+<div class="panel" style="margin:10px 0;background:#f5f8ff"><strong id="payTitle">bKash Personal Payment</strong><p style="font-size:22px;font-weight:900;margin:8px 0" id="payNumber">01310745783</p><p class="note">উপরের নম্বরে Send Money করুন। পেমেন্ট করার পর Transaction ID লিখুন। অর্ডার পাঠানোর আগে টাকা ও Transaction ID নিজে যাচাই করুন।</p><button type="button" class="back" onclick="copyPayNumber()">নম্বর কপি করুন</button></div>
+<label>Transaction ID</label><input id="trx" placeholder="পেমেন্টের Transaction ID">
+<button class="primary" id="submitOrder" onclick="placeOrder()">অর্ডার জমা দিন</button><p id="msg" class="note"></p>
 </section>
 
-<div class="container" id="packages">
-
-  <h2 class="heading">💎 Diamond Packages</h2>
-
-  <div class="packages">
-
-    <div class="package">
-      <h3>25 Diamonds</h3>
-      <p>মূল্য: যোগাযোগ করুন</p>
-      <button onclick="choose('25 Diamonds')">Select</button>
-    </div>
-
-    <div class="package">
-      <h3>50 Diamonds</h3>
-      <p>মূল্য: যোগাযোগ করুন</p>
-      <button onclick="choose('50 Diamonds')">Select</button>
-    </div>
-
-    <div class="package">
-      <h3>115 Diamonds</h3>
-      <p>মূল্য: যোগাযোগ করুন</p>
-      <button onclick="choose('115 Diamonds')">Select</button>
-    </div>
-
-    <div class="package">
-      <h3>240 Diamonds</h3>
-      <p>মূল্য: যোগাযোগ করুন</p>
-      <button onclick="choose('240 Diamonds')">Select</button>
-    </div>
-
-    <div class="package">
-      <h3>355 Diamonds</h3>
-      <p>মূল্য: যোগাযোগ করুন</p>
-      <button onclick="choose('355 Diamonds')">Select</button>
-    </div>
-
-    <div class="package">
-      <h3>610 Diamonds</h3>
-      <p>মূল্য: যোগাযোগ করুন</p>
-      <button onclick="choose('610 Diamonds')">Select</button>
-    </div>
-
-  </div>
-
-  <div class="order" id="order">
-    <h2 class="heading">🛒 Place Your Order</h2>
-
-    <form onsubmit="placeOrder(event)">
-      <input
-        type="text"
-        id="player"
-        placeholder="Free Fire Player ID"
-        required>
-
-      <select id="package" required>
-        <option value="">Select Diamond Package</option>
-        <option>25 Diamonds</option>
-        <option>50 Diamonds</option>
-        <option>115 Diamonds</option>
-        <option>240 Diamonds</option>
-        <option>355 Diamonds</option>
-        <option>610 Diamonds</option>
-      </select>
-
-      <button class="btn" type="submit">
-        Order Now
-      </button>
-    </form>
-    <p style="color:#aeb8d2;font-size:12px;margin-top:12px;">
-      অর্ডার ও পেমেন্ট যাচাইয়ের জন্য আমাদের সাথে যোগাযোগ করুন।
-    </p>
-  </div>
-
-</div>
-
-<footer>
-  <h3>🔥 Crazy Top Up</h3>
-  <p>Thank you for visiting our website!</p>
-  <p>© 2026 Crazy Top Up. All Rights Reserved.</p>
-</footer>
-
+</main><footer>© Crazy Top Up</footer>
 <script>
-function choose(name) {
-  document.getElementById("package").value = name;
-  document.getElementById("order").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function placeOrder(event) {
-  event.preventDefault();
-
-  alert("আপনার অর্ডার ফর্ম প্রস্তুত! অর্ডার গ্রহণের জন্য Firebase ও Backend সংযোগ করতে হবে।");
-}
+const packages={
+"Diamond":[["25 Diamond",18],["50 Diamond",33],["115 Diamond",75],["240 Diamond",157],["355 Diamond",239],["480 Diamond",321],["505 Diamond",342],["610 Diamond",408],["850 Diamond",572],["1090 Diamond",736],["1240 Diamond",820],["2090 Diamond",1399],["2530 Diamond",1653],["5060 Diamond",3313],["10120 Diamond",6633]],
+"Weekly Lite":[["1x Weekly Lite",35],["2x Weekly Lite",77],["3x Weekly Lite",119],["5x Weekly Lite",203]],
+"Weekly / Monthly":[["1x Weekly",158],["2x Weekly",323],["3x Weekly",488],["4x Weekly",653],["1x Monthly",750],["2x Monthly",1500],["3x Monthly",2250],["4x Monthly",3000],["1 Monthly + 1 Weekly",975],["1 Monthly + 4 Weekly",1470]],
+"Level Up Pass":[["Level Up Pass - Level 6",33],["Level Up Pass - Level 10",68],["Level Up Pass - Level 15",68],["Level Up Pass - Level 20",68],["Level Up Pass - Level 25",68],["Level Up Pass - Level 30",98]],
+"FF Likes":[["200 Likes — 1 Day",20],["400 Likes — 2 Days",40],["600 Likes — 3 Days",60],["1400 Likes — 7 Days",140],["3000 Likes — 15 Days",300],["6000 Likes — 1 Month",600],["12000 Likes — 2 Months",1200],["18000 Likes — 3 Months",1800],["36000 Likes — 6 Months",3600],["73000 Likes — 1 Year",7300]]
+};
+let chosenCategory='',chosen=null;
+function openCategory(c){if(c==='Indonesia Server'){alert('Indonesia Server-এর প্যাকেজ ও দাম এখনো দেওয়া হয়নি। পরে যোগ করা যাবে।');return}chosenCategory=c;chosen=null;document.getElementById('home').classList.add('hidden');document.getElementById('shop').classList.remove('hidden');document.getElementById('shopTitle').textContent='Select Recharge — '+c;let root=document.getElementById('items');root.innerHTML='';packages[c].forEach(([name,price])=>{let b=document.createElement('button');b.className='product';b.innerHTML='<span class="offer">OFFER PRICE</span><br>'+name+'<span class="price">BDT ৳'+price.toLocaleString('en-BD')+'</span>';b.onclick=()=>{chosen=[name,price];[...root.children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected')};root.appendChild(b)})}
+function goHome(){document.getElementById('shop').classList.add('hidden');document.getElementById('home').classList.remove('hidden')}
+function showPaymentInfo(){const method=document.getElementById('payment').value;document.getElementById('payTitle').textContent=method+' Personal Payment';document.getElementById('payNumber').textContent='01310745783'}
+async function copyPayNumber(){const number='01310745783',msg=document.getElementById('msg');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(number)}else{throw new Error('Clipboard API unavailable')}msg.textContent='পেমেন্ট নম্বর কপি হয়েছে। এখন পেস্ট করুন।';return}catch(e){}try{const field=document.createElement('textarea');field.value=number;field.setAttribute('readonly','');field.style.position='fixed';field.style.opacity='0';field.style.fontSize='16px';document.body.appendChild(field);field.focus();field.select();field.setSelectionRange(0,number.length);const copied=document.execCommand('copy');document.body.removeChild(field);if(copied){msg.textContent='পেমেন্ট নম্বর কপি হয়েছে। এখন পেস্ট করুন।';return}}catch(e){}msg.textContent='অটো কপি হয়নি। নম্বরটি চেপে ধরে কপি করুন: '+number}
+function placeOrder(){if(window.submitFirebaseOrder){window.submitFirebaseOrder();}else{document.getElementById('msg').textContent='Firebase সংযোগ সেটআপ করা হয়নি। নিচের নির্দেশনা অনুসরণ করুন।';}}
 </script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-</body>
-</html>
+// Crazy Top Up Firebase web app configuration.
+const firebaseConfig = {
+  apiKey: "AIzaSyBJ-_QXE-btBA90rgbsena9DsFhus9IOYQ",
+  authDomain: "crazy-top-up-d7dbd.firebaseapp.com",
+  projectId: "crazy-top-up-d7dbd",
+  storageBucket: "crazy-top-up-d7dbd.firebasestorage.app",
+  messagingSenderId: "482075719482",
+  appId: "1:482075719482:web:4bd7126018a7f669368203"
+};
+let db = null;
+try {
+  if (firebaseConfig.apiKey !== "PASTE_API_KEY") {
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+  }
+} catch (e) { console.error(e); }
+window.submitFirebaseOrder = async function(){
+  const msg=document.getElementById('msg'), btn=document.getElementById('submitOrder');
+  const uid=document.getElementById('uid').value.trim();
+  const trx=document.getElementById('trx').value.trim();
+  const method=document.getElementById('payment').value;
+  if(!chosen){msg.textContent='একটি প্যাকেজ নির্বাচন করুন।';return;}
+  if(!/^[0-9]{6,15}$/.test(uid)){msg.textContent='সঠিক Player UID লিখুন।';return;}
+  if(!trx){msg.textContent='Transaction ID লিখুন।';return;}
+  if(!db){msg.textContent='Firebase Config বসানো হয়নি। Firebase সেটআপ করে Config যোগ করতে হবে।';return;}
+  btn.disabled=true; btn.textContent='জমা হচ্ছে…';
+  try {
+    const ref=await addDoc(collection(db,'orders'),{
+      packageName:chosen[0], amount:Number(chosen[1]), playerUid:uid,
+      paymentMethod:method, paymentNumber:'01310745783', transactionId:trx,
+      status:'pending', createdAt:serverTimestamp()
+    });
+    msg.textContent='অর্ডার সফলভাবে জমা হয়েছে! Order ID: '+ref.id+' — Admin পেমেন্ট যাচাই করবেন।';
+    document.getElementById('uid').value=''; document.getElementById('trx').value='';
+    chosen=null; [...document.querySelectorAll('.product')].forEach(x=>x.classList.remove('selected'));
+  } catch(e) { console.error(e); msg.textContent='অর্ডার জমা হয়নি। Firebase Rules/Config পরীক্ষা করুন।'; }
+  finally {btn.disabled=false;btn.textContent='অর্ডার জমা দিন';}
+};
+</script>
+</body></html>
